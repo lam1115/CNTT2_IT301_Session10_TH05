@@ -42,25 +42,6 @@ Giải thích:
 - `LinkedQueue.dequeue` cập nhật con trỏ đầu hàng đợi nên lấy một phần tử có chi phí O(1). Lấy hết n phần tử có chi phí O(n).
 - `deque.popleft` lấy phần tử ở đầu deque với chi phí O(1). Lấy hết n phần tử có chi phí O(n).
 
-### Kết quả đo trên máy thực hiện
-
-Phiên bản Python: ........................................  
-CPU / máy đo: ..............................................
-
-| n | `list.pop(0)` (ms) | `LinkedQueue` (ms) | `deque.popleft` (ms) |
-|---:|---:|---:|---:|
-| 20.000 | ........ | ........ | ........ |
-| 40.000 | ........ | ........ | ........ |
-| 80.000 | ........ | ........ | ........ |
-
-Nhận xét khi tăng gấp đôi n:
-
-- `list.pop(0)`: ........................................
-- `LinkedQueue`: ........................................
-- `deque.popleft`: ......................................
-
-*Điền số đo thực tế sau khi chạy chức năng 4 trên máy của mình; không sử dụng số liệu mẫu trong README thay cho kết quả đo.*
-
 ## 4. Bộ nhớ
 
 Đo bộ nhớ của list và deque chứa 80.000 phần tử bằng `sys.getsizeof()` trên máy thực hiện.
@@ -83,5 +64,3 @@ Nhận xét:
 `LinkedQueue` tự cài đặt có thao tác thêm cuối và lấy đầu O(1) nếu quản lý đúng `head` và `tail`. Tuy nhiên, việc cài đặt và bảo trì phức tạp hơn, đồng thời mỗi node cần thêm bộ nhớ cho liên kết.
 
 `collections.deque` hỗ trợ thêm và lấy phần tử ở hai đầu hiệu quả, API đơn giản và ít phải tự quản lý con trỏ. Vì yêu cầu hệ thống MoMo xử lý nhiều yêu cầu theo FIFO, chọn `deque` làm cấu trúc hàng đợi chính là phù hợp.
-
-**Lưu ý:** Hoàn thiện các ô kết quả đo và thông tin máy bằng kết quả thực tế trước khi nộp.
